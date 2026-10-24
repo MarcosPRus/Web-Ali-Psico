@@ -9,9 +9,9 @@ export const SITE_DESCRIPTION =
 
 export const CONTACT = {
   email: "alicia.lozano.psicologia@gmail.com",
-  phone: "+34 655 042 852",
-  phoneHref: "tel:+34655042852",
-  whatsapp: "https://wa.me/34655042852?text=" +
+  phone: "+34 711 51 43 80",
+  phoneHref: "tel:+34711514380",
+  whatsapp: "https://wa.me/34711514380?text=" +
     encodeURIComponent("Hola Alicia, me gustaría pedir información sobre la terapia."),
   instagram: "https://www.instagram.com/alilozanopsico/",
   instagramHandle: "@alilozanopsico",
