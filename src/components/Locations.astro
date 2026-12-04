@@ -68,8 +68,8 @@ const sevilla = { x: px(56), y: py(33) };
       <path
         d="M205 -10 C 190 40, 176 70, 196 110 C 214 146, 170 170, 180 210 C 190 250, 150 280, 170 350"
         fill="none"
-        stroke="var(--lilac-2)"
-        stroke-width="16"
+        stroke="#c7acd9"
+        stroke-width="14"
         stroke-linecap="round"
       />
       <text x="140" y="262" class="river" transform="rotate(-62 140 262)">Guadalquivir</text>
@@ -139,21 +139,23 @@ const sevilla = { x: px(56), y: py(33) };
   .tabs {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0.6rem;
-    margin-bottom: 1.5rem;
+    gap: var(--s-2);
+    margin-bottom: var(--s-6);
   }
   .tabs button {
     display: grid;
     text-align: left;
-    gap: 0.15rem;
-    padding: 1rem 1.15rem;
+    gap: var(--s-1);
+    padding: var(--s-4) var(--s-5);
     border-radius: var(--radius);
     background: var(--paper);
     box-shadow: inset 0 0 0 1px var(--line);
-    transition: background-color 0.35s, color 0.35s, transform 0.4s var(--ease);
+    transition:
+      background-color var(--t-fast) var(--ease),
+      color var(--t-fast) var(--ease);
   }
   .tabs button:hover {
-    transform: translateY(-2px);
+    background: #fff;
   }
   .tabs button[aria-pressed="true"] {
     background: var(--ink);
@@ -161,21 +163,21 @@ const sevilla = { x: px(56), y: py(33) };
   }
   .tabs .n {
     font-family: var(--serif);
-    font-size: 1.35rem;
+    font-size: 1.375rem;
     line-height: 1.1;
   }
   .tabs .a {
-    font-size: 0.85rem;
-    opacity: 0.7;
+    font-size: var(--step--1);
+    opacity: 0.72;
   }
   .detail {
     display: flex;
-    gap: 1.1rem;
-    padding: 1.6rem;
+    gap: var(--s-4);
+    padding: var(--s-6);
     border-radius: var(--radius-lg);
     background: #fff;
     box-shadow: var(--shadow);
-    animation: pop 0.6s var(--ease);
+    animation: pop var(--t-mid) var(--ease);
   }
   .detail[hidden] {
     display: none;
@@ -188,35 +190,35 @@ const sevilla = { x: px(56), y: py(33) };
   @keyframes pop {
     from {
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(4px);
     }
   }
   .ico {
     flex: none;
     display: grid;
     place-items: center;
-    width: 3rem;
-    height: 3rem;
+    width: 2.5rem;
+    height: 2.5rem;
     border-radius: 50%;
-    background: var(--blush);
-    color: var(--terracotta-ink);
+    background: var(--oat);
+    color: var(--ink-2);
   }
   .detail h3 {
     font-size: var(--step-2);
-    margin-bottom: 0.6rem;
+    margin-bottom: var(--s-2);
   }
   address {
     font-style: normal;
     display: grid;
   }
   .note {
-    margin-block: 0.8rem 1rem;
+    margin-block: var(--s-3) var(--s-4);
     color: var(--ink-2);
-    font-size: 0.95rem;
+    font-size: var(--step--1);
   }
   .map {
     position: relative;
-    border-radius: calc(var(--radius-lg) * 1.4);
+    border-radius: var(--radius-lg);
     background: var(--oat);
     box-shadow: inset 0 0 0 1px var(--line);
     overflow: hidden;
@@ -243,40 +245,35 @@ const sevilla = { x: px(56), y: py(33) };
     cursor: pointer;
   }
   .pin .drop {
-    fill: var(--terracotta);
-    transition: fill 0.3s;
+    fill: var(--ink-3);
+    transition: fill var(--t-mid) var(--ease);
   }
   .pin .label {
     font-family: var(--sans);
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    fill: var(--ink);
+    font-size: 12px;
+    font-weight: 500;
+    fill: var(--ink-2);
   }
+  /* Halo quieto alrededor de la consulta elegida (sin bucle) */
   .pin .pulse {
     fill: var(--terracotta);
     opacity: 0;
     transform-box: fill-box;
     transform-origin: center;
+    transform: scale(1.5);
+    transition: opacity var(--t-mid) var(--ease);
   }
   .pin[data-pin="online"] .pulse {
     fill: var(--lilac-2);
   }
   .pin.on .drop {
-    fill: var(--wine);
+    fill: var(--terracotta);
   }
   .pin.on .pulse {
-    animation: pulse 2s var(--ease) infinite;
+    opacity: 0.18;
   }
-  @keyframes pulse {
-    0% {
-      opacity: 0.45;
-      transform: scale(0.6);
-    }
-    100% {
-      opacity: 0;
-      transform: scale(2.2);
-    }
+  .pin.on .label {
+    fill: var(--ink);
   }
   @media (max-width: 56rem) {
     .locations {

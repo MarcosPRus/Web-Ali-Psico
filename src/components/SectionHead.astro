@@ -8,7 +8,7 @@ interface Props {
 const { eyebrow, align = "left", class: className, as: Tag = "h2" } = Astro.props;
 ---
 
-<div class:list={["section-head", `align-${align}`, className]} data-reveal>
+<div class:list={["section-head", `align-${align}`, className]}>
   {eyebrow && <p class="eyebrow">{eyebrow}</p>}
   <Tag><slot /></Tag>
   {Astro.slots.has("lead") && <p class="lead"><slot name="lead" /></p>}
@@ -17,7 +17,7 @@ const { eyebrow, align = "left", class: className, as: Tag = "h2" } = Astro.prop
 <style>
   .section-head {
     display: grid;
-    gap: 1.1rem;
+    gap: var(--s-4);
     max-width: 44rem;
     margin-bottom: clamp(2.5rem, 5vw, 4rem);
   }

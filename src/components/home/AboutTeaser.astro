@@ -1,12 +1,11 @@
 ---
 import Media from "../art/Media.astro";
-import Shape from "../art/Shape.astro";
 import Icon from "../Icon.astro";
 ---
 
 <section class="section about" aria-labelledby="about-title">
   <div class="container wide grid">
-    <div class="collage" data-reveal>
+    <div class="collage">
       <Media
         src="/img/fotos/sillon-blusa.webp"
         shape="rounded"
@@ -14,27 +13,25 @@ import Icon from "../Icon.astro";
         class="big"
         alt="Alicia sentada en el sillón de su consulta, sonriendo"
       />
-      <Shape name="squiggle" color="var(--terracotta)" size="7rem" class="squiggle" />
     </div>
 
     <div class="copy">
-      <p class="eyebrow" data-reveal>Sobre mí</p>
-      <h2 id="about-title" class="hello" data-reveal style="--d:1">Soy Alicia<span class="comma">,</span></h2>
-      <p class="lead" data-reveal style="--d:2">
+      <p class="eyebrow">Sobre mí</p>
+      <h2 id="about-title" class="hello">Soy Alicia,</h2>
+      <p class="lead">
         y acompaño a personas que atraviesan momentos difíciles para que puedan entenderse y cuidarse mejor.
       </p>
-      <p data-reveal style="--d:3">
+      <p>
         Me formé como psicóloga sanitaria y me especialicé en trastornos de la conducta alimentaria porque vi de cerca
         cuánto sufrimiento hay detrás de algo tan cotidiano como sentarse a comer. Hoy trabajo desde un lugar cálido,
         cercano y basado en la evidencia.
       </p>
-      <ul class="creds" data-reveal style="--d:4">
+      <ul class="creds">
         <li><Icon name="check" size={18} /> Psicóloga General Sanitaria · Nº col. AN-11007</li>
         <li><Icon name="check" size={18} /> Experto en Trastornos de la Conducta Alimentaria</li>
         <li><Icon name="check" size={18} /> Formación en imagen corporal, ACT y psiconutrición</li>
       </ul>
-      <div class="sign" data-reveal style="--d:5">
-        <span class="signature">Alicia</span>
+      <div class="sign">
         <a href="/sobre-mi" class="link">Conóceme mejor <Icon name="arrow" size={18} /></a>
       </div>
     </div>
@@ -48,42 +45,31 @@ import Icon from "../Icon.astro";
     gap: clamp(3rem, 7vw, 7rem);
     align-items: center;
   }
-  .collage {
-    position: relative;
-    padding-right: 6%;
-  }
   .collage :global(.big) {
     box-shadow: var(--shadow);
-    rotate: -2deg;
-  }
-  .collage :global(.squiggle) {
-    position: absolute;
-    left: -2rem;
-    bottom: 4%;
   }
   .copy {
     display: grid;
-    gap: 1.4rem;
+    gap: var(--s-6);
     justify-items: start;
   }
-  .hello {
-    font-size: clamp(3.4rem, 2rem + 6vw, 7.5rem);
-    font-weight: 320;
-    line-height: 0.95;
-    letter-spacing: -0.045em;
+  .eyebrow {
+    margin-bottom: calc(-1 * var(--s-2));
   }
-  .comma {
-    color: var(--terracotta);
-    font-style: italic;
+  .hello {
+    font-size: clamp(3.25rem, 2rem + 5vw, 6.5rem);
+    font-weight: 340;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
   }
   .lead {
     font-family: var(--serif);
-    font-style: italic;
-    font-weight: 330;
+    font-weight: 350;
     color: var(--ink);
     font-size: var(--step-2);
     line-height: 1.3;
     max-width: 26ch;
+    margin-top: calc(-1 * var(--s-2));
   }
   .copy > p:not(.lead):not(.eyebrow) {
     color: var(--ink-2);
@@ -93,37 +79,19 @@ import Icon from "../Icon.astro";
     list-style: none;
     padding: 0;
     display: grid;
-    gap: 0.55rem;
+    gap: var(--s-2);
   }
   .creds li {
     display: flex;
-    gap: 0.6rem;
+    gap: var(--s-3);
     align-items: center;
-    font-weight: 500;
   }
   .creds :global(.icon) {
-    color: var(--oat);
-    background: var(--sage-ink);
-    border-radius: 50%;
-    padding: 3px;
-    width: 1.4rem;
-    height: 1.4rem;
+    flex: none;
+    color: var(--ink-3);
   }
   .sign {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem 2rem;
-    margin-top: 0.5rem;
-  }
-  .signature {
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 300;
-    font-size: 3rem;
-    line-height: 1;
-    color: var(--terracotta-ink);
-    rotate: -4deg;
+    margin-top: var(--s-2);
   }
   @media (max-width: 56rem) {
     .grid {

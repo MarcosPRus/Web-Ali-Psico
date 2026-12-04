@@ -1,7 +1,7 @@
 ---
 import Icon from "./Icon.astro";
 import Media from "./art/Media.astro";
-import Shape from "./art/Shape.astro";
+import Stamp from "./Stamp.astro";
 import { CONTACT } from "../consts";
 interface Props {
   title?: string;
@@ -11,11 +11,11 @@ const { title } = Astro.props;
 
 <section class="cta section" aria-labelledby="cta-title">
   <div class="container wide">
-    <div class="panel" data-reveal>
+    <div class="panel">
       <div class="copy">
         <p class="eyebrow">Primer paso</p>
         <h2 id="cta-title">
-          {title ? title : <>El primer paso puede ser <em>un mensaje</em>.</>}
+          {title ? title : <>El primer paso puede ser un mensaje</>}
         </h2>
         <p class="lead">
           Escríbeme sin compromiso. Te respondo personalmente en menos de 48&nbsp;h laborables y, si quieres, hacemos una
@@ -36,12 +36,11 @@ const { title } = Astro.props;
       <div class="art">
         <Media
           src="/img/fotos/pizarra-bienvenida.webp"
-          shape="arch"
+          shape="rounded"
           ratio="4 / 5"
           alt="Pizarra en la consulta: «Bienvenida/o a este lugar, ojalá lo sientas hogar»"
         />
-        <Shape name="star" color="var(--terracotta)" size="4.5rem" class="star float" style="--t:7s" />
-        <Shape name="sprig" color="var(--sage-ink)" size="5rem" class="sprig float" style="--t:11s;--r:-10deg" />
+        <Stamp class="stamp-pos" size="4.5rem" />
       </div>
     </div>
   </div>
@@ -49,35 +48,24 @@ const { title } = Astro.props;
 
 <style>
   .cta {
-    padding-bottom: calc(var(--section) + 1rem);
+    padding-bottom: calc(var(--section) + var(--s-4));
   }
   .panel {
-    position: relative;
     display: grid;
     grid-template-columns: 1.3fr 1fr;
     align-items: center;
     gap: clamp(2rem, 5vw, 5rem);
-    padding: clamp(2rem, 6vw, 5.5rem);
-    border-radius: calc(var(--radius-lg) * 1.4);
-    background: var(--blush);
-    overflow: hidden;
-  }
-  .panel::before {
-    content: "";
-    position: absolute;
-    width: 40rem;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--rose);
-    opacity: 0.35;
-    left: -18rem;
-    bottom: -26rem;
+    padding: clamp(2rem, 6vw, 5rem);
+    border-radius: var(--radius-lg);
+    background: var(--sand);
   }
   .copy {
-    position: relative;
     display: grid;
-    gap: 1.4rem;
+    gap: var(--s-6);
     justify-items: start;
+  }
+  .copy .eyebrow {
+    margin-bottom: calc(-1 * var(--s-2));
   }
   .copy .lead {
     color: var(--ink);
@@ -86,9 +74,15 @@ const { title } = Astro.props;
   .buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: var(--s-3);
+  }
+  .btn.ghost:hover {
+    background: color-mix(in oklab, var(--ink) 6%, transparent);
   }
   .alt {
+    color: var(--ink-2);
+  }
+  .alt a {
     color: var(--ink);
   }
   .art {
@@ -97,15 +91,10 @@ const { title } = Astro.props;
     justify-self: center;
     width: 100%;
   }
-  .art :global(.star) {
+  .art :global(.stamp-pos) {
     position: absolute;
-    top: -1.2rem;
-    right: -1.2rem;
-  }
-  .art :global(.sprig) {
-    position: absolute;
-    bottom: 1rem;
-    left: -2.4rem;
+    left: calc(-1 * var(--s-6));
+    bottom: var(--s-8);
   }
   @media (max-width: 52rem) {
     .panel {
@@ -114,6 +103,8 @@ const { title } = Astro.props;
     .art {
       max-width: 16rem;
       grid-row: 1;
+      justify-self: start;
+      margin-left: var(--s-6);
     }
   }
 </style>

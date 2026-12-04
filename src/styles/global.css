@@ -1,6 +1,7 @@
 /* ════════════════════════════════════════════════════════════
    Alicia Lozano · Psicología — Sistema de diseño
-   Papel cálido, recortes de colores y una serif con alma.
+   Papel avena, tinta cálida y un solo acento: el morado de la marca.
+   El color fuerte vive en las fotos y en los momentos (frases, mapa).
    ════════════════════════════════════════════════════════════ */
 
 :root {
@@ -13,9 +14,14 @@
   /* Tinta */
   --ink: #2f2127;
   --ink-2: #6a565c;
-  --line: color-mix(in oklab, var(--ink) 14%, transparent);
+  --ink-3: #8a777c;
+  --line: color-mix(in oklab, var(--ink) 10%, transparent);
 
-  /* Recortes */
+  /* Acento de marca (único en la interfaz) */
+  --accent: #815799;
+  --accent-ink: #6e4a83; /* texto morado sobre arena y hover */
+
+  /* Colores de los momentos (frases marcadas, mapa) */
   --wine: #4e1f30;
   --terracotta: #c66b4e;
   --terracotta-ink: #a94f34;
@@ -37,27 +43,42 @@
   --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
   --step-2: clamp(1.45rem, 1.25rem + 0.9vw, 2rem);
   --step-3: clamp(1.9rem, 1.5rem + 1.8vw, 3rem);
-  --step-4: clamp(2.4rem, 1.7rem + 3.2vw, 4.4rem);
-  --step-5: clamp(2.9rem, 1.8rem + 5.2vw, 6.6rem);
+  --step-4: clamp(2.4rem, 1.7rem + 3.2vw, 4.25rem);
+  --step-5: clamp(2.9rem, 1.8rem + 5.2vw, 6.25rem);
 
-  /* Espacio y forma */
+  /* Espacio (escala de 4 px) */
+  --s-1: 0.25rem; /* 4 */
+  --s-2: 0.5rem; /* 8 */
+  --s-3: 0.75rem; /* 12 */
+  --s-4: 1rem; /* 16 */
+  --s-5: 1.25rem; /* 20 */
+  --s-6: 1.5rem; /* 24 */
+  --s-8: 2rem; /* 32 */
+  --s-10: 2.5rem; /* 40 */
+  --s-12: 3rem; /* 48 */
+  --s-16: 4rem; /* 64 */
+
   --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
   --section: clamp(4rem, 2.5rem + 6vw, 7.5rem);
-  --radius: 1.25rem;
-  --radius-lg: 2rem;
-  --arch: 999px 999px var(--radius) var(--radius);
+
+  /* Forma */
+  --r-control: 0.625rem; /* 10 · botones, campos */
+  --radius: 0.75rem; /* 12 · tarjetas */
+  --radius-lg: 1.25rem; /* 20 · paneles y fotos */
+  --arch: 999px 999px var(--radius-lg) var(--radius-lg);
   --max: 76rem;
-  --header-h: 5.6rem;
+  --header-h: 5rem;
 
+  /* Movimiento: una curva, tres duraciones */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow: 0 1px 1px rgb(47 33 39 / 0.04), 0 8px 24px -8px rgb(47 33 39 / 0.14),
-    0 30px 60px -30px rgb(78 31 48 / 0.18);
+  --t-fast: 150ms;
+  --t-mid: 250ms;
+  --t-enter: 500ms;
 
-  /* Grano de papel (SVG feTurbulence, sin peticiones extra) */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .18 0 0 0 0 .13 0 0 0 0 .15 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --shadow: 0 1px 2px rgb(47 33 39 / 0.05), 0 12px 32px -16px rgb(47 33 39 / 0.18);
 
   color-scheme: light;
-  accent-color: var(--terracotta-ink);
+  accent-color: var(--accent);
 }
 
 @view-transition {
@@ -90,17 +111,6 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
-}
-/* grano sutil sobre toda la página */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background-image: var(--grain);
-  opacity: 0.07;
-  mix-blend-mode: multiply;
-  z-index: 100;
 }
 img,
 svg,
@@ -140,7 +150,7 @@ h4 {
   color: var(--ink);
 }
 :focus-visible {
-  outline: 2px solid var(--terracotta-ink);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -161,39 +171,35 @@ h4,
 h1,
 .h1 {
   font-size: var(--step-5);
-  font-weight: 340;
-  letter-spacing: -0.035em;
+  font-weight: 350;
+  letter-spacing: -0.03em;
 }
 h2,
 .h2 {
   font-size: var(--step-4);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
 }
 h3,
 .h3 {
   font-size: var(--step-2);
   line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 h4,
 .h4 {
   font-size: var(--step-1);
   line-height: 1.25;
+  letter-spacing: 0;
 }
-em,
-.em {
-  font-style: italic;
-}
+/* Los titulares no llevan cursiva de énfasis: la jerarquía la dan el tamaño y el color.
+   La única cursiva de titular es la del hero de portada (ver Hero.astro). */
 h1 em,
 h2 em,
 h3 em,
 .display em {
-  font-weight: 330;
-  color: var(--lilac-ink);
-}
-.on-dark h1 em,
-.on-dark h2 em,
-.on-dark h3 em {
-  color: var(--lilac);
+  font-style: inherit;
+  font-weight: inherit;
+  color: inherit;
 }
 p {
   text-wrap: pretty;
@@ -207,31 +213,19 @@ p {
 .muted {
   color: var(--ink-2);
 }
+/* Antetítulo: texto pequeño en minúscula normal, sin tracking ni punto */
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6em;
   font-family: var(--sans);
   font-size: var(--step--1);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--terracotta-ink);
-}
-.eyebrow::before {
-  content: "";
-  width: 0.55em;
-  height: 0.55em;
-  border-radius: 50%;
-  background: currentColor;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-2);
 }
 .on-dark .eyebrow {
-  color: var(--blush);
+  color: color-mix(in oklab, var(--oat) 72%, transparent);
 }
 .script {
   font-family: var(--serif);
-  font-style: italic;
-  font-weight: 300;
 }
 
 /* ─── Layout ────────────────────────────────────────────── */
@@ -258,7 +252,7 @@ p {
   color: color-mix(in oklab, var(--oat) 78%, transparent);
 }
 .stack > * + * {
-  margin-top: var(--space, 1.25rem);
+  margin-top: var(--space, var(--s-5));
 }
 .visually-hidden {
   position: absolute !important;
@@ -270,118 +264,112 @@ p {
 }
 .skip-link {
   position: absolute;
-  left: 1rem;
+  left: var(--s-4);
   top: -4rem;
   z-index: 200;
   background: var(--ink);
   color: var(--oat);
-  padding: 0.6rem 1rem;
-  border-radius: 999px;
-  transition: top 0.2s;
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-control);
+  transition: top var(--t-mid) var(--ease);
 }
 .skip-link:focus {
-  top: 1rem;
+  top: var(--s-4);
 }
 
 /* ─── Botones ───────────────────────────────────────────── */
 .btn {
-  --bg: var(--ink);
-  --fg: var(--oat);
-  position: relative;
+  --bg: var(--accent);
+  --bg-hover: var(--accent-ink);
+  --fg: #fff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.65em;
-  padding: 0.95em 1.6em;
-  border-radius: 999px;
+  gap: var(--s-2);
+  min-height: 3rem;
+  padding: var(--s-3) var(--s-5);
+  border-radius: var(--r-control);
   background: var(--bg);
   color: var(--fg);
   font-family: var(--sans);
   font-size: var(--step-0);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1;
   text-decoration: none;
-  isolation: isolate;
-  overflow: hidden;
-  transition: color 0.4s var(--ease), transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
   white-space: nowrap;
-}
-.btn::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--terracotta-ink);
-  border-radius: inherit;
-  transform: translateY(101%);
-  transition: transform 0.5s var(--ease);
-}
-.btn:hover::before,
-.btn:focus-visible::before {
-  transform: translateY(0);
+  transition:
+    background-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--ease);
 }
 .btn:hover {
-  color: #fff;
-  transform: translateY(-2px);
-  box-shadow: 0 14px 30px -14px rgb(169 79 52 / 0.7);
+  background: var(--bg-hover);
+}
+.btn:active {
+  transform: scale(0.98);
 }
 .btn .arrow {
-  transition: transform 0.4s var(--ease);
+  transition: transform var(--t-mid) var(--ease);
 }
 .btn:hover .arrow {
-  transform: translateX(4px);
+  transform: translateX(2px);
 }
 .btn.ghost {
   --bg: transparent;
+  --bg-hover: color-mix(in oklab, var(--ink) 6%, transparent);
   --fg: var(--ink);
-  box-shadow: inset 0 0 0 1.5px var(--ink);
-}
-.btn.ghost::before {
-  background: var(--ink);
-}
-.btn.ghost:hover {
-  color: var(--oat);
-  box-shadow: inset 0 0 0 1.5px var(--ink), 0 14px 30px -16px rgb(47 33 39 / 0.6);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 24%, transparent);
 }
 .btn.light {
   --bg: var(--oat);
+  --bg-hover: var(--paper);
   --fg: var(--ink);
 }
-.btn.light::before {
-  background: var(--blush);
-}
-.btn.light:hover {
-  color: var(--ink);
-}
 .btn.small {
+  min-height: 2.5rem;
   font-size: var(--step--1);
-  padding: 0.8em 1.25em;
+  padding: var(--s-2) var(--s-4);
 }
 
 .link {
   display: inline-flex;
   align-items: center;
-  gap: 0.45em;
-  font-weight: 600;
-  text-decoration: none;
-  background: linear-gradient(currentColor 0 0) 0 100% / 0 1.5px no-repeat;
-  transition: background-size 0.45s var(--ease);
-  padding-bottom: 2px;
+  gap: var(--s-2);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
 .link:hover {
-  background-size: 100% 1.5px;
+  text-decoration-color: currentColor;
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.5em;
-  padding: 0.45em 0.95em;
-  border-radius: 999px;
+  gap: var(--s-2);
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-control);
   font-size: var(--step--1);
   font-weight: 500;
-  background: color-mix(in oklab, var(--paper) 70%, transparent);
+  background: var(--paper);
   box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* ─── Sello: la «a» de la firma de Alicia ──────────────── */
+.stamp {
+  display: grid;
+  place-items: center;
+  width: var(--size, 4.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line), var(--shadow);
+}
+.stamp svg {
+  width: 58%;
+  height: auto;
 }
 
 /* ─── Marcos de imagen ──────────────────────────────────── */
@@ -403,43 +391,17 @@ p {
   height: 100%;
   object-fit: cover;
 }
-.frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: var(--grain);
-  opacity: 0.22;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
 
 /* ─── Movimiento ────────────────────────────────────────── */
+/* Sin apariciones al hacer scroll: el contenido está ahí. Solo el hero entra al cargar. */
 [data-reveal] {
-  opacity: 0;
-  translate: 0 28px;
-  transition: opacity 1s var(--ease), translate 1s var(--ease);
-  transition-delay: calc(var(--d, 0) * 90ms);
-}
-[data-reveal].is-in {
   opacity: 1;
-  translate: 0 0;
 }
-@keyframes float {
-  0%,
-  100% {
-    transform: translate(0, 0) rotate(var(--r, 0deg));
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 8px;
   }
-  50% {
-    transform: translate(var(--fx, 0px), var(--fy, -12px)) rotate(calc(var(--r, 0deg) + 6deg));
-  }
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-.float {
-  animation: float var(--t, 9s) ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -451,16 +413,6 @@ p {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  [data-reveal] {
-    opacity: 1;
-    translate: none;
-  }
-}
-@media (scripting: none) {
-  [data-reveal] {
-    opacity: 1;
-    translate: none;
-  }
 }
 
 /* ─── Prosa (blog, legales, servicios) ─────────────────── */
@@ -470,64 +422,60 @@ p {
   color: color-mix(in oklab, var(--ink) 88%, var(--oat));
 }
 .prose > * + * {
-  margin-top: 1.3em;
+  margin-top: 1.25em;
 }
 .prose h2 {
   font-size: var(--step-3);
-  margin-top: 2.2em;
+  margin-top: 2em;
   color: var(--ink);
 }
 .prose h3 {
   font-size: var(--step-2);
-  margin-top: 1.8em;
+  margin-top: 1.75em;
   color: var(--ink);
 }
 .prose h2 + *,
 .prose h3 + * {
-  margin-top: 0.7em;
+  margin-top: 0.75em;
 }
 .prose a {
-  color: var(--terracotta-ink);
-  text-decoration-color: color-mix(in oklab, var(--terracotta-ink) 40%, transparent);
+  color: var(--accent-ink);
+  text-decoration-color: color-mix(in oklab, var(--accent-ink) 40%, transparent);
 }
 .prose a:hover {
   text-decoration-color: currentColor;
 }
 .prose strong {
-  font-weight: 650;
+  font-weight: 600;
   color: var(--ink);
 }
 .prose ul,
 .prose ol {
-  padding-left: 1.3em;
+  padding-left: 1.25em;
 }
 .prose li + li {
-  margin-top: 0.45em;
+  margin-top: 0.5em;
 }
-.prose ul li::marker {
-  color: var(--terracotta);
-  content: "✺  ";
-  font-size: 0.8em;
+.prose li::marker {
+  color: var(--ink-3);
 }
 .prose blockquote {
   position: relative;
-  margin-block: 2.2em;
-  padding: 0.2em 0 0.2em 1.4em;
-  border-left: 3px solid var(--lilac-2);
+  margin-block: 2em;
+  padding: 0.25em 0 0.25em 1.25em;
+  border-left: 2px solid var(--accent);
   font-family: var(--serif);
-  font-style: italic;
-  font-weight: 330;
+  font-weight: 350;
   font-size: var(--step-2);
   line-height: 1.35;
   color: var(--ink);
 }
 .prose hr {
   border: 0;
-  height: 1.2rem;
-  margin-block: 2.5em;
-  background: radial-gradient(circle, var(--rose) 3px, transparent 3.5px) center / 1.4rem 100% repeat-x;
-  width: 4.2rem;
-  margin-inline: auto;
+  height: 1px;
+  width: 4rem;
+  margin: 2.5em auto;
+  background: color-mix(in oklab, var(--ink) 20%, transparent);
 }
 .prose img {
   border-radius: var(--radius);
