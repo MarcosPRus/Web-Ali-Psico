@@ -1,23 +1,16 @@
 ---
-import Shape from "./art/Shape.astro";
 const steps = [
   {
     title: "Escríbeme",
     text: "Por WhatsApp, correo o el formulario. Cuéntame solo lo que te apetezca; con un “hola” basta.",
-    shape: "blob",
-    color: "var(--blush)",
   },
   {
     title: "Hablamos 15 minutos",
     text: "Una llamada breve y gratuita para resolver dudas y ver si encajamos. Sin compromiso.",
-    shape: "sun",
-    color: "var(--butter)",
   },
   {
     title: "Primera sesión",
     text: "Presencial en Tomares, Dos Hermanas o Mairena, u online. Empezamos a entender tu historia.",
-    shape: "flower",
-    color: "var(--lilac)",
   },
 ] as const;
 ---
@@ -25,11 +18,8 @@ const steps = [
 <ol class="steps">
   {
     steps.map((s, i) => (
-      <li data-reveal style={`--d:${i}`}>
-        <div class="badge">
-          <Shape name={s.shape} color={s.color} size="5.5rem" class="bg" />
-          <span>{i + 1}</span>
-        </div>
+      <li>
+        <span class="badge">{i + 1}</span>
         <h3>{s.title}</h3>
         <p>{s.text}</p>
       </li>
@@ -43,52 +33,50 @@ const steps = [
     padding: 0;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: clamp(1.5rem, 4vw, 3.5rem);
+    gap: var(--s-8) clamp(2rem, 4vw, 3.5rem);
     position: relative;
   }
+  /* Línea que une los pasos, a la altura del centro de los números */
   .steps::before {
     content: "";
     position: absolute;
-    top: 2.75rem;
-    left: 8%;
-    right: 8%;
-    border-top: 2px dashed color-mix(in oklab, var(--ink) 22%, transparent);
+    top: 1.25rem;
+    left: 2.5rem;
+    right: 0;
+    border-top: 1px solid var(--line);
   }
   li {
     position: relative;
     display: grid;
-    gap: 0.75rem;
-    justify-items: center;
-    text-align: center;
+    gap: var(--s-3);
+    align-content: start;
   }
   .badge {
     position: relative;
-    width: 5.5rem;
-    height: 5.5rem;
     display: grid;
     place-items: center;
-    margin-bottom: 0.5rem;
-  }
-  .badge :global(.bg) {
-    position: absolute;
-    inset: 0;
-    transition: transform 1s var(--ease);
-  }
-  li:hover .badge :global(.bg) {
-    transform: rotate(60deg) scale(1.08);
-  }
-  .badge span {
-    position: relative;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: var(--s-3);
+    border-radius: 50%;
+    background: var(--oat);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 22%, transparent);
     font-family: var(--serif);
-    font-style: italic;
-    font-size: 2rem;
+    font-size: 1.125rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  li:first-child .badge {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: none;
   }
   h3 {
     font-size: var(--step-2);
   }
   p {
     color: var(--ink-2);
-    max-width: 30ch;
+    max-width: 34ch;
   }
   @media (max-width: 48rem) {
     .steps {
@@ -97,14 +85,18 @@ const steps = [
     .steps::before {
       top: 0;
       bottom: 0;
-      left: 50%;
+      left: 1.25rem;
       right: auto;
       border-top: 0;
-      border-left: 2px dashed color-mix(in oklab, var(--ink) 22%, transparent);
+      border-left: 1px solid var(--line);
     }
     li {
-      background: var(--oat);
-      padding-block: 0.5rem;
+      grid-template-columns: 2.5rem 1fr;
+      column-gap: var(--s-4);
+    }
+    .badge {
+      grid-row: span 2;
+      margin-bottom: 0;
     }
   }
 </style>

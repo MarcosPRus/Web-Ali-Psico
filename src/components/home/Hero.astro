@@ -1,27 +1,25 @@
 ---
 import Media from "../art/Media.astro";
-import Shape from "../art/Shape.astro";
-import Seal from "../Seal.astro";
+import Stamp from "../Stamp.astro";
 import Icon from "../Icon.astro";
 ---
 
 <section class="hero">
-  <div class="blob" aria-hidden="true"></div>
   <div class="container wide grid">
     <div class="copy">
-      <p class="eyebrow" data-reveal>Psicóloga sanitaria · Sevilla y online</p>
-      <h1 data-reveal style="--d:1">
-        Un espacio para <span class="nw">hacer las paces</span> <em>contigo</em>.
+      <p class="eyebrow">Psicóloga sanitaria en Sevilla y online</p>
+      <h1>
+        Un espacio para <span class="nw">hacer las paces</span> <em>contigo</em>
       </h1>
-      <p class="lead" data-reveal style="--d:2">
+      <p class="lead">
         Soy Alicia, psicóloga sanitaria. Te acompaño cuando la ansiedad, la autoestima o tus relaciones pesan más de la
         cuenta, y estoy especializada en la relación con la comida y con el cuerpo. Sin juicios y a tu ritmo.
       </p>
-      <div class="cta" data-reveal style="--d:3">
+      <div class="cta">
         <a href="/contacto" class="btn">Pide tu primera cita <Icon name="arrow" class="arrow" /></a>
         <a href="/sobre-mi" class="btn ghost">Conóceme</a>
       </div>
-      <ul class="places" data-reveal style="--d:4" aria-label="Dónde paso consulta">
+      <ul class="places" aria-label="Dónde paso consulta">
         <li><Icon name="pin" size={16} /> Tomares</li>
         <li><Icon name="pin" size={16} /> Dos Hermanas</li>
         <li><Icon name="pin" size={16} /> Mairena</li>
@@ -29,8 +27,7 @@ import Icon from "../Icon.astro";
       </ul>
     </div>
 
-    <div class="visual" data-reveal style="--d:2">
-      <Shape name="sun" color="var(--butter)" size="clamp(7rem, 14vw, 11rem)" class="sun" />
+    <figure class="visual">
       <Media
         src="/img/ali-retrato.webp"
         shape="arch"
@@ -39,13 +36,9 @@ import Icon from "../Icon.astro";
         alt="Alicia Lozano, psicóloga, sonriendo en su despacho"
         class="portrait"
       />
-      <Shape name="sprig" color="var(--sage-ink)" size="clamp(4rem, 7vw, 6rem)" class="sprig float" style="--t:10s;--r:12deg" />
-      <Shape name="star" color="var(--terracotta)" size="clamp(2.5rem, 4vw, 3.4rem)" class="star float" style="--t:7s" />
-      <Seal class="seal" size="clamp(7rem, 11vw, 9.5rem)" text="psicología sanitaria ✺ sin juicios ✺ a tu ritmo ✺ "><svg class="seal-a" viewBox="0 0 256 256" aria-hidden="true"><path fill="var(--lilac-ink)" transform="translate(43.34,-40.31)" d="M87.42,197.41Q76.44,204.03 63.31,201.99Q54.83,200.68 48.39,195.58Q41.42,190.06 38.56,181.48Q33.5,166.29 39.72,149.96Q46.13,133.13 60.82,125.29Q60.95,125.23 61.08,125.16Q74.16,118.62 87.78,122.88Q101.13,127.05 109.18,139.94Q110.34,141.65 110.76,143.57Q111.22,145.53 110.88,147.63Q110.22,153.1 108.48,163.28Q105.66,179.7 106.25,185.3Q109.74,184.56 112.85,179.9Q115.37,176.11 119.84,175.21Q124.31,174.32 128.1,176.85Q131.89,179.37 132.79,183.84Q133.68,188.31 131.15,192.1Q122.47,205.13 109.13,207.13Q101.75,208.24 95.58,205.06Q90.39,202.38 87.42,197.41ZM88.51,148.84Q85.37,145.17 81.22,143.87Q76.13,142.28 71.05,144.78Q63.73,148.74 60.28,157.79Q56.85,166.78 59.44,174.52Q61.06,179.38 66.69,180.26Q73.56,181.32 79.37,176.07Q85.43,169.8 88.51,148.84Z" /></svg></Seal>
-      <p class="note">
-        <span class="script">“No tienes que hacerlo sola.”</span>
-      </p>
-    </div>
+      <Stamp class="stamp-pos" size="clamp(4rem, 6vw, 5.5rem)" />
+      <figcaption>No tienes que hacerlo sola</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -53,41 +46,32 @@ import Icon from "../Icon.astro";
   .hero {
     position: relative;
     margin-top: calc(-1 * var(--header-h));
-    padding-top: calc(var(--header-h) + clamp(2rem, 5vw, 4.5rem));
-    padding-bottom: clamp(4rem, 8vw, 7rem);
-    overflow: clip;
-  }
-  .blob {
-    position: absolute;
-    width: min(62rem, 110vw);
-    aspect-ratio: 1;
-    right: -18rem;
-    top: -16rem;
-    border-radius: 47% 53% 42% 58% / 52% 38% 62% 48%;
-    background: radial-gradient(circle at 40% 45%, color-mix(in oklab, var(--lilac) 70%, var(--blush)), color-mix(in oklab, var(--lilac) 25%, var(--oat)) 70%);
-    opacity: 0.75;
-    animation: morph 24s ease-in-out infinite alternate;
-    z-index: -1;
-  }
-  @keyframes morph {
-    to {
-      border-radius: 58% 42% 55% 45% / 42% 58% 42% 58%;
-      transform: rotate(12deg) scale(1.05);
-    }
+    padding-top: calc(var(--header-h) + clamp(2rem, 4vw, 4rem));
+    padding-bottom: clamp(4rem, 7vw, 6rem);
   }
   .grid {
     display: grid;
-    grid-template-columns: 1.25fr 1fr;
+    grid-template-columns: 1.2fr 1fr;
     gap: clamp(2rem, 6vw, 6rem);
     align-items: center;
   }
   .copy {
     display: grid;
-    gap: 1.6rem;
+    gap: var(--s-6);
     justify-items: start;
+    animation: rise var(--t-enter) var(--ease) both;
+  }
+  .eyebrow {
+    margin-bottom: calc(-1 * var(--s-2));
   }
   h1 {
-    max-width: 15ch;
+    max-width: 14ch;
+  }
+  /* La única cursiva de titular de la web: el «contigo» de la portada */
+  h1 em {
+    font-style: italic;
+    font-weight: 330;
+    color: var(--accent);
   }
   .nw {
     white-space: nowrap;
@@ -98,71 +82,47 @@ import Icon from "../Icon.astro";
   .cta {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: var(--s-3);
   }
   .places {
     list-style: none;
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem 1.25rem;
-    font-size: 0.92rem;
+    gap: var(--s-2) var(--s-5);
+    font-size: var(--step--1);
     color: var(--ink-2);
-    margin-top: 0.5rem;
   }
   .places li {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: var(--s-2);
   }
   .places :global(.icon) {
-    color: var(--terracotta-ink);
+    color: var(--ink-3);
   }
 
   .visual {
     position: relative;
     width: min(100%, 30rem);
     justify-self: center;
-    margin-right: clamp(0rem, 3vw, 2rem);
+    margin: 0;
+    animation: rise var(--t-enter) var(--ease) 80ms both;
   }
   .visual :global(.portrait) {
     box-shadow: var(--shadow);
   }
-  .visual :global(.sun) {
+  .visual :global(.stamp-pos) {
     position: absolute;
-    top: -2.5rem;
-    right: -3rem;
-    animation: spin 40s linear infinite;
-    z-index: -1;
+    left: calc(-1 * var(--s-6));
+    bottom: var(--s-12);
   }
-  .visual :global(.sprig) {
-    position: absolute;
-    right: -2.5rem;
-    bottom: 22%;
-  }
-  .visual :global(.star) {
-    position: absolute;
-    left: -1.2rem;
-    top: 18%;
-  }
-  .visual :global(.seal) {
-    position: absolute;
-    left: -3.5rem;
-    bottom: -2.5rem;
-  }
-  .visual :global(.seal .core span) {
-    font-size: 1.1em;
-  }
-  .note {
-    position: absolute;
-    right: -1.5rem;
-    bottom: -1.4rem;
-    padding: 0.85rem 1.2rem;
-    border-radius: 999px;
-    background: var(--paper);
-    box-shadow: var(--shadow);
-    font-size: 1.15rem;
-    rotate: -3deg;
+  figcaption {
+    margin-top: var(--s-4);
+    text-align: right;
+    font-family: var(--serif);
+    font-size: var(--step-1);
+    color: var(--ink-2);
   }
 
   @media (max-width: 60rem) {
@@ -170,24 +130,11 @@ import Icon from "../Icon.astro";
       grid-template-columns: 1fr;
     }
     .visual {
-      width: min(80%, 24rem);
-      margin: 2rem auto 1rem;
+      width: min(84%, 24rem);
+      margin: var(--s-4) auto 0;
     }
-    .visual :global(.seal) {
-      left: -2rem;
+    .visual :global(.stamp-pos) {
+      left: calc(-1 * var(--s-4));
     }
-    .note {
-      right: -0.5rem;
-      font-size: 1rem;
-    }
-  }
-  @media (max-width: 40rem) {
-    .visual :global(.seal) {
-      display: none;
-    }
-  }
-  .hero :global(.seal-a) {
-    width: 60%;
-    height: auto;
   }
 </style>

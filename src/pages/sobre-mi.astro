@@ -1,7 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
 import Media from "../components/art/Media.astro";
-import Shape from "../components/art/Shape.astro";
 import SectionHead from "../components/SectionHead.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Icon from "../components/Icon.astro";
@@ -47,18 +46,16 @@ const facts: Fact[] = [
   description="Soy Alicia Lozano, psicóloga sanitaria en Sevilla y online. Acompaño en ansiedad, autoestima, relaciones y gestión emocional, con especialización en TCA e imagen corporal."
 >
   <section class="intro">
-    <div class="bg" aria-hidden="true"></div>
     <div class="container wide">
-      <nav aria-label="Migas de pan" class="crumbs" data-reveal><a href="/">Inicio</a> <span>/</span> <span aria-current="page">Sobre mí</span></nav>
-      <h1 class="hello" data-reveal style="--d:1">Soy Alicia<span class="comma">,</span></h1>
+      <nav aria-label="Migas de pan" class="crumbs"><a href="/">Inicio</a> <span>/</span> <span aria-current="page">Sobre mí</span></nav>
+      <h1 class="hello">Soy Alicia,</h1>
       <div class="intro-grid">
-        <p class="big" data-reveal style="--d:2">
+        <p class="big">
           psicóloga sanitaria. Te acompaño cuando la ansiedad, la autoexigencia, la autoestima o tus relaciones pesan
-          más de la cuenta, o cuando la comida y el cuerpo se han vuelto un problema. <em
-            >Sea lo que sea lo que te trae, aquí hay sitio para hablarlo con calma.</em
-          >
+          más de la cuenta, o cuando la comida y el cuerpo se han vuelto un problema. Sea lo que sea lo que te trae,
+          aquí hay sitio para hablarlo con calma.
         </p>
-        <div class="intro-side" data-reveal style="--d:3">
+        <div class="intro-side">
           <p>
             Atiendo a adolescentes y personas adultas en Tomares, Dos Hermanas, Mairena del Aljarafe y online. Estoy
             especializada en trastornos de la conducta alimentaria, y trabajo con rigor científico, perspectiva de
@@ -70,27 +67,27 @@ const facts: Fact[] = [
     </div>
 
     <div class="strip" aria-label="Fotos de Alicia">
-      <Media scene="jardin" ratio="3 / 4" class="s1" loading="eager" />
+      <Media src="/img/fotos/sobre-mi-1.webp" ratio="3 / 4" class="s1" alt="Alicia sonriendo, con un pañuelo al cuello" loading="eager" />
       <Media src="/img/fotos/sobre-mi-2.webp" ratio="3 / 4" class="s2" alt="Alicia en su escritorio, tomando notas" loading="eager" />
-      <Media scene="taza" ratio="3 / 4" class="s3" loading="eager" />
+      <Media src="/img/fotos/sobre-mi-3.webp" ratio="3 / 4" class="s3" alt="Alicia de pie en su consulta, con los brazos cruzados" loading="eager" />
       <Media src="/img/fotos/sobre-mi-4.webp" ratio="3 / 4" class="s4" alt="Alicia leyendo en un sillón junto a la ventana" loading="eager" />
-      <Media scene="ventana" ratio="3 / 4" class="s5" loading="eager" />
+      <Media src="/img/fotos/sobre-mi-5.webp" ratio="3 / 4" class="s5" alt="Alicia riéndose, con una blusa blanca" loading="eager" />
     </div>
   </section>
 
   <section class="section training on-dark">
     <div class="container wide train-grid">
       <div>
-        <p class="eyebrow" data-reveal>Formación</p>
-        <h2 data-reveal style="--d:1">Aprender <em>nunca se acaba</em></h2>
-        <p class="lead" data-reveal style="--d:2">
+        <p class="eyebrow">Formación</p>
+        <h2>Aprender <em>nunca se acaba</em></h2>
+        <p class="lead">
           Psicóloga General Sanitaria colegiada, nº&nbsp;AN-11007.
         </p>
       </div>
       <ol class="timeline">
         {
           timeline.map((t, i) => (
-            <li data-reveal style={`--d:${i % 3}`}>
+            <li>
               <span class="year">{t.year}</span>
               <div>
                 <h3>{t.title}</h3>
@@ -106,21 +103,15 @@ const facts: Fact[] = [
   <section class="section facts">
     <div class="container wide">
       <SectionHead eyebrow="Fuera de consulta" align="center">
-        Y si todavía quieres <em>saber más de mí</em>…
+        Y si todavía quieres saber más de mí
       </SectionHead>
       <ul class="facts-grid">
         {
-          facts.map((f, i) => (
+          facts.map((f) => (
             <li
               class:list={[f.img && "has-img"]}
-              data-reveal
-              style={`--d:${i % 4};--rot:${[-1.2, 1, -0.6, 1.4, -1, 0.8][i]}deg`}
             >
-              {f.img ? (
-                <img src={f.img} alt={f.alt} loading="lazy" decoding="async" />
-              ) : (
-                <Shape name={f.s} color={f.c} size="3.2rem" />
-              )}
+              {f.img && <img src={f.img} alt={f.alt} loading="lazy" decoding="async" />}
               <p>{f.t}</p>
             </li>
           ))
@@ -140,32 +131,22 @@ const facts: Fact[] = [
     padding-bottom: clamp(3rem, 7vw, 6rem);
     overflow: clip;
   }
-  .intro .bg {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(50% 60% at 90% 10%, var(--blush), transparent 70%),
-      radial-gradient(40% 50% at 5% 30%, color-mix(in oklab, var(--lilac) 60%, transparent), transparent 70%);
-    z-index: -1;
-  }
   .crumbs {
     display: flex;
-    gap: 0.5rem;
+    gap: var(--s-2);
     font-size: var(--step--1);
     color: var(--ink-2);
-    margin-bottom: 1rem;
+    margin-bottom: var(--s-4);
   }
   .crumbs a {
     text-decoration: none;
   }
   .hello {
-    font-size: clamp(4.2rem, 1rem + 13vw, 13rem);
-    font-weight: 300;
-    line-height: 0.88;
-    letter-spacing: -0.055em;
-  }
-  .comma {
-    color: var(--terracotta);
-    font-style: italic;
+    font-size: clamp(4rem, 1rem + 11vw, 11rem);
+    font-weight: 330;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    animation: rise var(--t-enter) var(--ease) both;
   }
   .intro-grid {
     display: grid;
@@ -177,16 +158,13 @@ const facts: Fact[] = [
   .big {
     font-family: var(--serif);
     font-size: var(--step-2);
-    font-weight: 330;
+    font-weight: 350;
     line-height: 1.35;
     max-width: 34ch;
   }
-  .big em {
-    color: var(--lilac-ink);
-  }
   .intro-side {
     display: grid;
-    gap: 1.4rem;
+    gap: var(--s-6);
     justify-items: start;
     color: var(--ink-2);
   }
@@ -200,24 +178,13 @@ const facts: Fact[] = [
   .strip :global(.frame) {
     border-radius: var(--radius-lg);
   }
-  .strip :global(.s1) {
-    border-radius: var(--arch);
-  }
-  .strip :global(.s2) {
-    translate: 0 -2rem;
-  }
-  .strip :global(.s3) {
-    border-radius: 50% 50% var(--radius-lg) var(--radius-lg) / 30% 30% var(--radius-lg) var(--radius-lg);
-  }
+  .strip :global(.s2),
   .strip :global(.s4) {
-    translate: 0 -3rem;
-  }
-  .strip :global(.s5) {
-    translate: 0 -1rem;
+    translate: 0 calc(-1 * var(--s-8));
   }
 
   .training {
-    border-radius: calc(var(--radius-lg) * 1.5);
+    border-radius: var(--radius-lg);
     margin-inline: clamp(0.5rem, 1.5vw, 1.5rem);
   }
   .train-grid {
@@ -226,7 +193,7 @@ const facts: Fact[] = [
     gap: clamp(2rem, 6vw, 6rem);
   }
   .train-grid h2 {
-    margin-block: 1rem 1.25rem;
+    margin-block: var(--s-4) var(--s-5);
   }
   .timeline {
     list-style: none;
@@ -236,8 +203,8 @@ const facts: Fact[] = [
   .timeline li {
     display: grid;
     grid-template-columns: 5.5rem 1fr;
-    gap: 1.5rem;
-    padding-block: 1.5rem;
+    gap: var(--s-6);
+    padding-block: var(--s-6);
     border-top: 1px solid color-mix(in oklab, var(--oat) 18%, transparent);
   }
   .timeline li:last-child {
@@ -245,18 +212,18 @@ const facts: Fact[] = [
   }
   .year {
     font-family: var(--serif);
-    font-style: italic;
-    font-size: var(--step-2);
-    color: var(--blush);
-    line-height: 1.1;
+    font-size: var(--step-1);
+    font-variant-numeric: tabular-nums;
+    color: var(--lilac);
+    line-height: 1.25;
   }
   .timeline h3 {
     font-size: var(--step-1);
   }
   .timeline p {
     color: color-mix(in oklab, var(--oat) 70%, transparent);
-    font-size: 0.95rem;
-    margin-top: 0.3rem;
+    font-size: var(--step--1);
+    margin-top: var(--s-1);
   }
 
   .facts-grid {
@@ -265,38 +232,31 @@ const facts: Fact[] = [
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     grid-auto-flow: dense;
-    gap: 1.25rem;
+    gap: var(--s-5);
     align-items: stretch;
   }
   .facts-grid li.has-img {
     grid-row: span 2;
-    padding: 0.75rem 0.75rem 1.5rem;
+    padding: var(--s-3) var(--s-3) var(--s-6);
     align-content: start;
   }
   .facts-grid li.has-img p {
-    padding-inline: 0.75rem;
+    padding-inline: var(--s-3);
   }
   .facts-grid img {
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    border-radius: calc(var(--radius-lg) - 0.5rem);
+    border-radius: calc(var(--radius-lg) - var(--s-3));
   }
   .facts-grid li {
     display: grid;
-    gap: 1rem;
+    gap: var(--s-4);
     align-content: start;
-    padding: 1.75rem;
+    padding: var(--s-6);
     border-radius: var(--radius-lg);
     background: var(--paper);
     box-shadow: inset 0 0 0 1px var(--line);
-    rotate: var(--rot);
-    transition: rotate 0.6s var(--ease), transform 0.6s var(--ease), box-shadow 0.6s;
-  }
-  .facts-grid li:hover {
-    rotate: 0deg;
-    transform: translateY(-4px);
-    box-shadow: var(--shadow);
   }
   .facts-grid p {
     font-family: var(--serif);

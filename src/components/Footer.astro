@@ -1,13 +1,11 @@
 ---
 import Logo from "./Logo.astro";
 import Icon from "./Icon.astro";
-import Shape from "./art/Shape.astro";
 import { CONTACT, LOCATIONS, NAV } from "../consts";
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer on-dark">
-  <Shape name="sun" color="var(--terracotta)" size="22rem" class="f-sun" />
   <div class="container wide">
     <div class="top">
       <div class="about">
@@ -62,24 +60,15 @@ const year = new Date().getFullYear();
       </ul>
     </div>
   </div>
-  <p class="giant" aria-hidden="true"><span data-t="Alicia"></span> <em data-t="Lozano"></em></p>
 </footer>
 
 <style>
   .site-footer {
     position: relative;
     overflow: hidden;
-    padding-top: clamp(4rem, 8vw, 7rem);
+    padding-top: clamp(4rem, 7vw, 6rem);
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-    margin-top: -2rem;
     z-index: 1;
-  }
-  .site-footer :global(.f-sun) {
-    position: absolute;
-    right: -6rem;
-    top: -7rem;
-    opacity: 0.35;
-    animation: spin 80s linear infinite;
   }
   .top {
     position: relative;
@@ -89,7 +78,7 @@ const year = new Date().getFullYear();
   }
   .about {
     display: grid;
-    gap: 1.4rem;
+    gap: var(--s-6);
     align-content: start;
     max-width: 26rem;
   }
@@ -98,61 +87,55 @@ const year = new Date().getFullYear();
   }
   .social {
     display: flex;
-    gap: 0.6rem;
+    gap: var(--s-2);
   }
   .social a {
     display: grid;
     place-items: center;
-    width: 2.8rem;
-    height: 2.8rem;
-    border-radius: 50%;
-    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--oat) 30%, transparent);
-    transition: background-color 0.3s, color 0.3s, transform 0.4s var(--ease);
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--r-control);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--oat) 24%, transparent);
+    transition: background-color var(--t-fast) var(--ease);
   }
   .social a:hover {
-    background: var(--blush);
-    color: var(--wine);
-    transform: translateY(-3px);
+    background: color-mix(in oklab, var(--oat) 10%, transparent);
   }
   .col-title {
     font-family: var(--sans);
     font-size: var(--step--1);
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--blush);
-    margin-bottom: 1rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: color-mix(in oklab, var(--oat) 64%, transparent);
+    margin-bottom: var(--s-4);
   }
   .col-title:not(:first-child) {
-    margin-top: 2rem;
+    margin-top: var(--s-8);
   }
   .col ul {
     list-style: none;
     padding: 0;
     display: grid;
-    gap: 0.7rem;
+    gap: var(--s-3);
   }
   .col li {
     display: grid;
   }
   .col li span {
     color: color-mix(in oklab, var(--oat) 70%, transparent);
-    font-size: 0.95rem;
+    font-size: var(--step--1);
   }
   .col strong {
     font-family: var(--serif);
     font-weight: 400;
-    font-size: 1.2rem;
+    font-size: 1.25rem;
   }
   .site-footer a {
     text-decoration-color: transparent;
-    transition: color 0.3s, text-decoration-color 0.3s;
+    transition: text-decoration-color var(--t-fast) var(--ease);
   }
   .site-footer a:hover {
     text-decoration-color: currentColor;
-  }
-  .site-footer a:hover {
-    color: var(--blush);
   }
   .email {
     word-break: break-all;
@@ -162,34 +145,18 @@ const year = new Date().getFullYear();
     padding: 0;
     display: flex !important;
     flex-wrap: wrap;
-    gap: 0.4rem 1.2rem;
+    gap: var(--s-2) var(--s-5);
   }
   .bottom {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 1rem;
-    padding-block: 2rem 1rem;
-    font-size: 0.9rem;
+    gap: var(--s-4);
+    margin-top: var(--s-16);
+    padding-block: var(--s-6) var(--s-8);
+    border-top: 1px solid color-mix(in oklab, var(--oat) 14%, transparent);
+    font-size: var(--step--1);
     color: color-mix(in oklab, var(--oat) 70%, transparent);
-  }
-  .giant {
-    font-family: var(--serif);
-    font-weight: 300;
-    font-size: clamp(4rem, 17.5vw, 20rem);
-    line-height: 0.8;
-    letter-spacing: -0.05em;
-    white-space: nowrap;
-    text-align: center;
-    color: color-mix(in oklab, var(--oat) 9%, transparent);
-    margin-bottom: -0.12em;
-    user-select: none;
-  }
-  .giant [data-t]::before {
-    content: attr(data-t);
-  }
-  .giant em {
-    color: color-mix(in oklab, var(--blush) 22%, transparent);
   }
   @media (max-width: 56rem) {
     .top {
@@ -200,10 +167,6 @@ const year = new Date().getFullYear();
     }
   }
   @media (max-width: 34rem) {
-    .site-footer :global(.f-sun) {
-      right: -13rem;
-      opacity: 0.25;
-    }
     .top {
       grid-template-columns: 1fr;
     }

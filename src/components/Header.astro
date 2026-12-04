@@ -1,7 +1,6 @@
 ---
 import Logo from "./Logo.astro";
 import Icon from "./Icon.astro";
-import Shape from "./art/Shape.astro";
 import { NAV, CONTACT } from "../consts";
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
@@ -67,8 +66,6 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
       <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
     </p>
   </div>
-  <Shape name="sun" color="var(--butter)" size="18rem" class="mm-sun" />
-  <Shape name="leaf" color="var(--lilac)" size="12rem" class="mm-leaf" />
 </div>
 
 <script>
@@ -92,65 +89,64 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
     position: sticky;
     top: 0;
     z-index: 50;
-    transition: background-color 0.4s var(--ease), box-shadow 0.4s var(--ease), backdrop-filter 0.4s;
+    transition:
+      background-color var(--t-mid) var(--ease),
+      box-shadow var(--t-mid) var(--ease);
   }
   .site-header.is-scrolled {
-    background: color-mix(in oklab, var(--oat) 82%, transparent);
-    backdrop-filter: blur(14px) saturate(1.4);
-    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    background: var(--oat);
     box-shadow: 0 1px 0 var(--line);
   }
   .bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 2rem;
-    padding-block: 1.1rem;
-    transition: padding 0.4s var(--ease);
-  }
-  .is-scrolled .bar {
-    padding-block: 0.7rem;
+    gap: var(--s-8);
+    height: var(--header-h);
   }
   .brand {
     text-decoration: none;
   }
   .nav ul {
     display: flex;
-    gap: 0.35rem;
+    gap: var(--s-1);
     list-style: none;
-    padding: 0.35rem;
-    border-radius: 999px;
-    background: color-mix(in oklab, var(--paper) 55%, transparent);
-    box-shadow: inset 0 0 0 1px var(--line);
+    padding: 0;
   }
   .nav a {
     display: block;
-    padding: 0.55rem 1.05rem;
-    border-radius: 999px;
-    font-size: 0.95rem;
-    font-weight: 500;
+    padding: var(--s-2) var(--s-3);
+    border-radius: var(--r-control);
+    font-size: 0.9375rem;
+    color: var(--ink-2);
     text-decoration: none;
-    transition: background-color 0.3s, color 0.3s;
+    transition:
+      background-color var(--t-fast) var(--ease),
+      color var(--t-fast) var(--ease);
   }
   .nav a:hover {
-    background: var(--sand);
+    color: var(--ink);
+    background: color-mix(in oklab, var(--ink) 5%, transparent);
   }
   .nav a[aria-current="page"] {
-    background: var(--ink);
-    color: var(--oat);
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.5em;
   }
   .actions {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--s-2);
   }
   .burger {
     display: none;
-    width: 3rem;
-    height: 3rem;
+    width: 2.75rem;
+    height: 2.75rem;
     place-items: center;
-    border-radius: 50%;
-    box-shadow: inset 0 0 0 1.5px var(--ink);
+    border-radius: var(--r-control);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 24%, transparent);
   }
 
   @media (max-width: 62rem) {
@@ -178,13 +174,16 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
     margin: 0;
     padding: 0;
     border: 0;
-    background: var(--blush);
+    background: var(--oat);
     color: var(--ink);
     overflow: hidden;
     display: none;
     flex-direction: column;
     opacity: 0;
-    transition: opacity 0.4s var(--ease), display 0.4s allow-discrete, overlay 0.4s allow-discrete;
+    transition:
+      opacity var(--t-mid) var(--ease),
+      display var(--t-mid) allow-discrete,
+      overlay var(--t-mid) allow-discrete;
   }
   .mobile-menu:popover-open {
     display: flex;
@@ -199,7 +198,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-block: 1.1rem;
+    height: var(--header-h);
     position: relative;
     z-index: 2;
   }
@@ -224,23 +223,16 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
     display: inline-block;
   }
   .mm-nav a[aria-current="page"] {
-    font-style: italic;
-    color: var(--terracotta-ink);
+    color: var(--accent);
   }
   .mobile-menu:popover-open .mm-nav li {
-    animation: mm-in 0.7s var(--ease) both;
-    animation-delay: calc(var(--i) * 60ms + 80ms);
-  }
-  @keyframes mm-in {
-    from {
-      opacity: 0;
-      transform: translateY(24px);
-    }
+    animation: rise var(--t-mid) var(--ease) both;
+    animation-delay: calc(var(--i) * 30ms);
   }
   .mm-foot {
-    padding-bottom: 2rem;
+    padding-bottom: var(--s-8);
     display: grid;
-    gap: 1.25rem;
+    gap: var(--s-5);
     justify-items: start;
     position: relative;
     z-index: 2;
@@ -250,18 +242,5 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
   }
   .mm-foot p {
     color: var(--ink);
-  }
-  .mobile-menu :global(.mm-sun) {
-    position: absolute;
-    right: -5rem;
-    top: 18%;
-    opacity: 0.9;
-    animation: spin 60s linear infinite;
-  }
-  .mobile-menu :global(.mm-leaf) {
-    position: absolute;
-    right: 1rem;
-    bottom: 22%;
-    transform: rotate(-30deg);
   }
 </style>

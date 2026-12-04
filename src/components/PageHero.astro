@@ -1,6 +1,5 @@
 ---
 import Media from "./art/Media.astro";
-import Shape from "./art/Shape.astro";
 import type { Scene } from "./art/Art.astro";
 
 interface Props {
@@ -17,12 +16,11 @@ const toneVar = { lilac: "var(--lilac)", blush: "var(--blush)", sage: "#cfd8c4",
 ---
 
 <section class:list={["page-hero", compact && "compact", !scene && !src && "no-art"]} style={`--tone:${toneVar}`}>
-  <div class="bg" aria-hidden="true"></div>
   <div class="container wide grid">
     <div class="copy">
       {
         crumbs.length > 0 && (
-          <nav aria-label="Migas de pan" class="crumbs" data-reveal>
+          <nav aria-label="Migas de pan" class="crumbs">
             <a href="/">Inicio</a>
             {crumbs.map((c) => (
               <>
@@ -33,17 +31,15 @@ const toneVar = { lilac: "var(--lilac)", blush: "var(--blush)", sage: "#cfd8c4",
           </nav>
         )
       }
-      {eyebrow && <p class="eyebrow" data-reveal>{eyebrow}</p>}
-      <h1 data-reveal style="--d:1"><slot /></h1>
-      {Astro.slots.has("lead") && <p class="lead" data-reveal style="--d:2"><slot name="lead" /></p>}
-      {Astro.slots.has("actions") && <div class="actions" data-reveal style="--d:3"><slot name="actions" /></div>}
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1><slot /></h1>
+      {Astro.slots.has("lead") && <p class="lead"><slot name="lead" /></p>}
+      {Astro.slots.has("actions") && <div class="actions"><slot name="actions" /></div>}
     </div>
     {
       (scene || src) && (
-        <div class="visual" data-reveal style="--d:2">
+        <div class="visual">
           <Media scene={scene} src={src} alt={alt} shape="arch" ratio="4 / 5" loading="eager" />
-          <Shape name="star" color="var(--terracotta)" size="3.2rem" class="star float" style="--t:8s" />
-          <Shape name="sun" color="var(--butter)" size="7rem" class="sun" />
         </div>
       )
     }
@@ -58,15 +54,6 @@ const toneVar = { lilac: "var(--lilac)", blush: "var(--blush)", sage: "#cfd8c4",
     padding-bottom: clamp(3rem, 7vw, 6rem);
     overflow: clip;
   }
-  .bg {
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 100%;
-    background: radial-gradient(60% 80% at 85% 20%, var(--tone), transparent 70%),
-      radial-gradient(40% 50% at 0% 0%, color-mix(in oklab, var(--tone) 50%, transparent), transparent 70%);
-    opacity: 0.8;
-    z-index: -1;
-  }
   .grid {
     display: grid;
     grid-template-columns: 1.4fr 1fr;
@@ -78,8 +65,9 @@ const toneVar = { lilac: "var(--lilac)", blush: "var(--blush)", sage: "#cfd8c4",
   }
   .copy {
     display: grid;
-    gap: 1.4rem;
+    gap: var(--s-6);
     justify-items: start;
+    animation: rise var(--t-enter) var(--ease) both;
   }
   h1 {
     max-width: 16ch;
@@ -93,7 +81,7 @@ const toneVar = { lilac: "var(--lilac)", blush: "var(--blush)", sage: "#cfd8c4",
   .crumbs {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: var(--s-2);
     font-size: var(--step--1);
     color: var(--ink-2);
   }
@@ -106,7 +94,7 @@ const toneVar = { lilac: "var(--lilac)", blush: "var(--blush)", sage: "#cfd8c4",
   .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: var(--s-3);
   }
   .visual {
     position: relative;
@@ -115,18 +103,6 @@ const toneVar = { lilac: "var(--lilac)", blush: "var(--blush)", sage: "#cfd8c4",
   }
   .visual :global(.frame) {
     box-shadow: var(--shadow);
-  }
-  .visual :global(.star) {
-    position: absolute;
-    left: -1.4rem;
-    top: 14%;
-  }
-  .visual :global(.sun) {
-    position: absolute;
-    right: -2.5rem;
-    bottom: -2rem;
-    z-index: -1;
-    animation: spin 50s linear infinite;
   }
   @media (max-width: 56rem) {
     .grid {

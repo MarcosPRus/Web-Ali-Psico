@@ -1,7 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
 import Hero from "../components/home/Hero.astro";
-import Marquee from "../components/home/Marquee.astro";
 import Resonates from "../components/home/Resonates.astro";
 import AboutTeaser from "../components/home/AboutTeaser.astro";
 import Approach from "../components/home/Approach.astro";
@@ -13,7 +12,6 @@ import Faq from "../components/Faq.astro";
 import Resenas from "../components/home/Resenas.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Icon from "../components/Icon.astro";
-import Shape from "../components/art/Shape.astro";
 import { CONTACT } from "../consts";
 
 
@@ -47,7 +45,6 @@ const faqs = [
 
 <Base>
   <Hero />
-  <Marquee />
   <Resonates />
   <AboutTeaser />
 
@@ -56,19 +53,18 @@ const faqs = [
   <Approach />
 
   <section class="section" aria-labelledby="steps-title">
-    <div class="container">
-      <SectionHead eyebrow="Cómo empezamos" align="center">
+    <div class="container wide">
+      <SectionHead eyebrow="Cómo empezamos">
         <span id="steps-title">Pedir ayuda es <em>más sencillo</em> de lo que parece</span>
       </SectionHead>
       <Steps />
-      <p class="steps-cta" data-reveal>
-        <a href={CONTACT.whatsapp} class="btn" target="_blank" rel="noopener"><Icon name="whatsapp" /> Escríbeme ahora</a>
+      <p class="steps-cta">
+        <a href={CONTACT.whatsapp} class="btn" target="_blank" rel="noopener"><Icon name="whatsapp" /> Escríbeme por WhatsApp</a>
       </p>
     </div>
   </section>
 
   <section class="section places" aria-labelledby="loc-title">
-    <Shape name="leaf" color="var(--sage)" size="14rem" class="p-leaf" />
     <div class="container wide">
       <SectionHead eyebrow="Dónde encontrarme">
         <span id="loc-title">Tres consultas en Sevilla <em>y una en tu casa</em></span>
@@ -84,7 +80,7 @@ const faqs = [
         <SectionHead eyebrow="Preguntas frecuentes">
           <span id="faq-title">Lo que quizá <em>te estás preguntando</em></span>
         </SectionHead>
-        <p class="muted" data-reveal>
+        <p class="muted">
           ¿No encuentras tu duda? Escríbeme a <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> o por&nbsp;<a href={CONTACT.whatsapp} target="_blank" rel="noopener">WhatsApp</a>.
         </p>
       </div>
@@ -100,19 +96,10 @@ const faqs = [
 <style>
   .steps-cta {
     display: flex;
-    justify-content: center;
-    margin-top: clamp(2.5rem, 5vw, 4rem);
+    margin-top: var(--s-12);
   }
   .places {
     background: var(--sand);
-    overflow: hidden;
-  }
-  .places :global(.p-leaf) {
-    position: absolute;
-    right: -3rem;
-    top: 3rem;
-    rotate: -30deg;
-    opacity: 0.6;
   }
   .faq-grid {
     display: grid;
@@ -124,8 +111,11 @@ const faqs = [
     position: sticky;
     top: 7rem;
   }
+  .faq-aside p {
+    margin-top: var(--s-6);
+  }
   .faq-aside a {
-    color: var(--terracotta-ink);
+    color: var(--accent-ink);
   }
   @media (max-width: 60rem) {
     .faq-grid {
